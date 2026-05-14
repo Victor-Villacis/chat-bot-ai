@@ -7,19 +7,20 @@
    green and purple". */
 
 :root {
-  --bg:           #0a0a0a;   /* page background */
-  --surface:      #161616;   /* AI bubble + input box */
-  --border:       #2a2a2a;   /* subtle dividers */
-  --text:         #ededed;   /* main text */
-  --text-muted:   #8a8a8a;   /* subtitles, hints */
-  --accent:       #3b82f6;   /* user bubble + send button */
-  --accent-hover: #2563eb;
+  --bg:           linear-gradient(135deg, #0a0a0a 0%, #1a1a2e 50%, #16213e 100%);   /* futuristic gradient background */
+  --surface:      rgba(22, 22, 22, 0.8);   /* semi-transparent AI bubble + input box */
+  --border:       #00d4ff;   /* neon cyan borders */
+  --text:         #ffffff;   /* bright text */
+  --text-muted:   #b0b0b0;   /* muted text */
+  --accent:       #00d4ff;   /* cyan accent for user bubble + send button */
+  --accent-hover: #00aaff;
   --user-bubble:  var(--accent);
-  --ai-bubble:    var(--surface);
+  --ai-bubble:    rgba(42, 42, 42, 0.8);
 
-  --radius:       12px;
+  --glow:         0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px var(--accent);
+  --radius:       20px;  /* more rounded for futuristic look */
   --font: "Inter", system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-  --max-width:    760px;
+  --max-width:    800px;
 }
 
 /* ============================================
@@ -58,9 +59,15 @@ body {
 
 .app-title {
   margin: 0;
-  font-size: 28px;
+  font-size: 32px;
   font-weight: 700;
   letter-spacing: -0.02em;
+  background: linear-gradient(45deg, var(--accent), #ff00ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 0 10px var(--accent);
+  animation: title-glow 3s ease-in-out infinite alternate;
 }
 
 .app-subtitle {
@@ -86,6 +93,7 @@ body {
   display: flex;
   flex-direction: column;
   gap: 12px;
+  scroll-behavior: smooth;
 }
 
 .message {
@@ -114,12 +122,15 @@ body {
   background: var(--user-bubble);
   color: white;
   border-bottom-right-radius: 4px;
+  box-shadow: var(--glow);
+  animation: glow-pulse 2s ease-in-out infinite alternate;
 }
 
 .message-ai .message-bubble {
   background: var(--ai-bubble);
   border: 1px solid var(--border);
   border-bottom-left-radius: 4px;
+  box-shadow: 0 0 10px rgba(0, 212, 255, 0.3);
 }
 
 .message-ai.is-streaming .message-bubble::after {
@@ -150,6 +161,7 @@ body {
 
 .composer-input:focus {
   border-color: var(--accent);
+  box-shadow: var(--glow);
 }
 
 .composer-send {
@@ -161,11 +173,13 @@ body {
   font: inherit;
   font-weight: 600;
   cursor: pointer;
-  transition: background 0.15s;
+  transition: background 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 5px var(--accent);
 }
 
 .composer-send:hover:not(:disabled) {
   background: var(--accent-hover);
+  box-shadow: var(--glow);
 }
 
 .composer-send:disabled {
@@ -187,5 +201,23 @@ body {
 @keyframes cursor-blink {
   50% {
     opacity: 0;
+  }
+}
+
+@keyframes glow-pulse {
+  from {
+    box-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent), 0 0 15px var(--accent);
+  }
+  to {
+    box-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px var(--accent);
+  }
+}
+
+@keyframes title-glow {
+  from {
+    text-shadow: 0 0 5px var(--accent), 0 0 10px var(--accent);
+  }
+  to {
+    text-shadow: 0 0 10px var(--accent), 0 0 20px var(--accent), 0 0 30px var(--accent);
   }
 }
